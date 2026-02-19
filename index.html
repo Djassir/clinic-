@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moussa Djassir - Portfolio</title>
+  <style>
+    /* BASE STYLES */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: #f1f1f1;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .btn {
+      background: #fff;
+      color: #0b5ed7;
+      padding: 10px 20px;
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+      color: white;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: #0b5ed7;
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      margin-bottom: 15px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skills div {
+      background: #eee;
+      padding: 10px;
+      border-radius: 5px;
+      flex: 1 1 100px;
+      text-align: center;
+    }
+
+    /* PROJECT CARD */
+    .project-card {
+      border: 1px solid #ddd;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+
+    .current-patient {
+      background: #0b5ed7;
+      color: white;
+      padding: 15px;
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 0.9em;
+    }
+
+    table th {
+      background: #0b5ed7;
+      color: white;
+    }
+
+    tr.emergency {
+      color: red;
+      font-weight: bold;
+      animation: blink 1.5s infinite;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #f1f1f1;
+      margin-top: 30px;
+    }
+
+    /* RESPONSIVE STYLES */
+    @media (min-width: 768px) {
+      section {
+        width: 60%;
+        margin: auto;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        padding: 30px 10px;
+      }
+
+      .profile-pic {
+        width: 120px;
+        height: 120px;
+      }
+
+      .current-patient {
+        font-size: 1em;
+        padding: 10px;
+      }
+
+      table th, table td {
+        font-size: 0.8em;
+        padding: 8px;
+      }
+
+      .skills {
+        justify-content: center;
+      }
+    }
+
+    /* ANIMATIONS */
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    @keyframes flash {
+      0% { background-color: #0b5ed7; }
+      50% { background-color: #ffc107; }
+      100% { background-color: #0b5ed7; }
+    }
+
+    .current-patient.flash {
+      animation: flash 0.5s ease-in-out;
+    }
+
+    @keyframes slideIn {
+      0% { transform: translateX(-100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    tr.new-patient {
+      animation: slideIn 0.5s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <img src="moussa.jpeg" alt="Moussa Djassir" class="profile-pic">
+    <h1>Moussa Djassir Fadoul</h1>
+    <p>Frontend Developer</p>
+    <p>Building smart digital solutions for real-world problems</p>
+    <a href="#projects" class="btn">View My Work</a>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am a Year 2 Computer Science student at INES Ruhengeri. I am passionate about web development and building systems that solve real problems.</p>
+    <div class="skills">
+      <div>HTML</div>
+      <div>CSS</div>
+      <div>JavaScript</div>
+      <div>GitHub</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>Clinic Queue Management System</h3>
+      <p>Manage patient flow and reduce waiting time in clinics.</p>
+      <p><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+
+      <div class="form-group">
+        <input type="text" id="name" placeholder="Patient Name">
+        <select id="type">
+          <option value="normal">Normal</option>
+          <option value="emergency">Emergency</option>
+        </select>
+        <button onclick="addPatient()">Add Patient</button>
+        <button onclick="nextPatient()">Next Patient</button>
+      </div>
+
+      <h4>Currently Serving:</h4>
+      <div id="currentPatient" class="current-patient">
+        No patient being served
+      </div>
+
+      <h4>Queue:</h4>
+      <table id="queueTable">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Name</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section id="cv">
+    <h2>My CV</h2>
+    <a href="djasssir.pdf" download class="btn">Download CV</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="email" placeholder="Your Email">
+      <textarea id="message" placeholder="Your message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Moussa Djassir</p>
+  </footer>
+
+  <script>
+    let queue = [];
+    let patientCounter = 1;
+
+    function addPatient() {
+      let name = document.getElementById("name").value.trim();
+      let type = document.getElementById("type").value;
+
+      if (name === "") {
+        alert("Enter patient name");
+        return;
+      }
+
+      let number = "A" + patientCounter;
+      patientCounter++;
+
+      let patient = { name, type, number };
+
+      if (type === "emergency") {
+        queue.unshift(patient);
+      } else {
+        queue.push(patient);
+      }
+
+      displayQueue();
+
+      document.getElementById("name").value = "";
+      document.getElementById("type").value = "normal";
+    }
+
+    function nextPatient() {
+      if (queue.length === 0) {
+        document.getElementById("currentPatient").textContent = "No patient being served";
+        alert("No more patients in the queue");
+        return;
+      }
+
+      let serving = queue.shift();
+      let current = document.getElementById("currentPatient");
+      current.textContent = `${serving.number} - ${serving.name} (${serving.type})`;
+
+      // Flash effect
+      current.classList.remove("flash");
+      void current.offsetWidth;
+      current.classList.add("flash");
+
+      displayQueue();
+    }
+
+    function displayQueue() {
+      let tbody = document.querySelector("#queueTable tbody");
+      tbody.innerHTML = "";
+
+      queue.forEach(p => {
+        let tr = document.createElement("tr");
+
+        if (p.type === "emergency") {
+          tr.classList.add("emergency");
+        } else {
+          tr.classList.add("new-patient");
+        }
+
+        tr.innerHTML = `
+          <td>${p.number}</td>
+          <td>${p.name}</td>
+          <td>${p.type}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function validateForm() {
+      let email = document.getElementById("email").value.trim();
+      let message = document.getElementById("message").value.trim();
+      let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (email === "" || message === "") {
+        alert("Fill all fields");
+        return false;
+      } else if (!emailRegex.test(email)) {
+        alert("Enter a valid email");
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
